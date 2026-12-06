@@ -18,6 +18,14 @@ require("lazy").setup({
   spec = {
     -- add LazyVim and import its plugins
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
+    -- LazyVim extras 必须在 lazyvim.plugins 之后、plugins 之前导入
+    { import = "lazyvim.plugins.extras.editor.outline" }, -- 符号大纲
+    { import = "lazyvim.plugins.extras.editor.illuminate" }, -- 同名引用高亮
+    { import = "lazyvim.plugins.extras.editor.navic" }, -- 状态栏符号层级
+    { import = "lazyvim.plugins.extras.ui.treesitter-context" }, -- 吸顶函数上下文
+    { import = "lazyvim.plugins.extras.dap.core" }, -- nvim-dap
+    { import = "lazyvim.plugins.extras.editor.overseer" }, -- 任务运行器
+    { import = "lazyvim.plugins.extras.lang.cmake" }, -- CMake
     -- import/override with your plugins
     { import = "plugins" },
   },
